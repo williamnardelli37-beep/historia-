@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="style.css">
+    <title>História Sebo | Só Ler</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Roboto:wght@300;400;700&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header-container">
+    <h1>Seja bem-vindo</h1>
+    <div class="animacao-wrapper">
+        <h2 class="imagem-rotativa">
+            <span>ao espaço história</span>
+        </h2>
+    </div>
+</header>
+
+<main class="conteudo-site">
+    <div class="galeria-secao">
+        <button class="btn-nav prev" onclick="scrollGaleria(-1)">&#10094;</button>
+        
+        <div class="imgg" id="galeria">
+            <img src="his1.png" alt="Capa 1">
+            <img src="his2.png" alt="Capa 2">
+            <img src="his3.png" alt="Capa 3">
+            <img src="his4.png" alt="Capa 4">
+            <img src="his5.png" alt="Capa 5">
+            <img src="his6.png" alt="Capa 6">
+        </div>
+
+        <button class="btn-nav next" onclick="scrollGaleria(1)">&#10095;</button>
+    </div>
+
+    <section class="compra-infantil">
+        <div class="cta-card">
+            <h1>✨ Sua jornada épica começa agora!</h1>
+            <p>Desvende mistérios e lendas antigas. O próximo capítulo está em suas mãos.</p>
+            <a href="https://sebo-so-ler.base44.app/" class="btn-infantil">visite o nosso site 📖</a>
+        </div>
+    </section>
+</main>
+
+<script>
+    function scrollGaleria(direcao) {
+        const galeria = document.getElementById('galeria');
+        // No celular, ele pula de 1 em 1 imagem para não perder o foco
+        const larguraItem = window.innerWidth < 768 ? 260 : 450;
+        galeria.scrollBy({
+            left: direcao * larguraItem,
+            behavior: 'smooth'
+        });
+    }
+</script>
+
+</body>
+</html>
